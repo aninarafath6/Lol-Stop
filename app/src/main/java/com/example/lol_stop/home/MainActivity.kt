@@ -22,11 +22,9 @@ import com.example.lol_stop.home.views.HomeHeader
 import com.example.lol_stop.home.views.SliderSet
 import com.example.lol_stop.ui.theme.Background
 import com.example.lol_stop.ui.theme.Lol_stopTheme
-import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
     private val vm: ViewModel by viewModels()
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -103,13 +101,13 @@ fun HomeUi(
             Spacer(modifier = Modifier.height(24.dp))
 
             SliderSet(
-                value = vm.decelThreshold.intValue,
+                value = vm.brakeThresholdMps.intValue,
                 onValueChanged = {
-                    vm.onDecelerationThresholdChange(it.toInt())
+                    vm.onBrakeThresholdChange(it.toInt())
                 },
-                hint = "Deceleration Threshold",
+                hint = "Deceleration Rate",
                 unit = "m/s²",
-                range = 0f..20f,
+                range = 0f..10f,
             )
         }
     }
