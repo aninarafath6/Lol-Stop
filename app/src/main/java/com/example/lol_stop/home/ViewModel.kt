@@ -22,9 +22,6 @@ class ViewModel : ViewModel() {
     private val _speed = mutableIntStateOf(0)
     val speed = _speed
 
-    private val movementBuffer = Array(30) { 0 }
-    private var movementBufferIndex = 0
-
     private val _minimumSpeed = mutableIntStateOf(5)
     val minimumSpeed = _minimumSpeed
 
@@ -56,7 +53,7 @@ class ViewModel : ViewModel() {
                             val speedDrop = lastSpeedKmph - currentSpeed
                             val decelRate = speedDrop / timeDeltaSec
 
-                            val moving = movementBuffer.average() >= minimumSpeed.intValue
+                            val moving = currentSpeed >= minimumSpeed.intValue
                             if (moving && speedDrop > 0 && decelRate >= brakeThresholdMps.intValue) {
                                 PlaybackProvider.playMeme()
                             }
@@ -67,8 +64,6 @@ class ViewModel : ViewModel() {
                     lastSpeedTime = now
 
                     _speed.intValue = currentSpeed
-                    movementBuffer[movementBufferIndex] = currentSpeed
-                    movementBufferIndex = (movementBufferIndex + 1) % movementBuffer.size
                 }
             }
         }
