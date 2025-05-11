@@ -36,7 +36,7 @@ fun ChooseAudioButton(modifier: Modifier) {
         ) {
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(300.dp))
                     .background(Background)
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {

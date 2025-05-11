@@ -19,13 +19,13 @@ class ViewModel : ViewModel() {
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var locationCallback: LocationCallback
 
-    private val _speed = mutableIntStateOf(0)
+    private val _speed = mutableIntStateOf(10)
     val speed = _speed
 
-    private val _minimumSpeed = mutableIntStateOf(5)
+    private val _minimumSpeed = mutableIntStateOf(30)
     val minimumSpeed = _minimumSpeed
 
-    private val _brakeThresholdMps = mutableIntStateOf(3)
+    private val _brakeThresholdMps = mutableIntStateOf(8)
     val brakeThresholdMps = _brakeThresholdMps
 
     private var lastSpeedKmph = 0

@@ -8,7 +8,7 @@ val LightBorder = Color(0xffC9AB74)
 val Slider = Color(0xff55A6D9)
 val InactiveSlider = Color(0xffF1E5C6)
 val SliderThumb = Color(0xff056EAF)
-val TitleTextColor = Color(0xffFCF7F5)
+val TitleTextColor = Color(0xFFF5F6A2)
 
 val Purple40 = Color(0xFF6650a4)
 val PurpleGrey40 = Color(0xFF625b71)

@@ -22,11 +22,11 @@ fun HomeHeader() {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Image(
-            painter = painterResource(id = R.drawable.ic_logo),
+            painter = painterResource(id = R.drawable.app_logo),
             contentDescription = "Lol stop logo",
             contentScale = ContentScale.Fit,
             modifier = Modifier
-                .width(140.dp)
+                .width(40.dp)
         )
     }
 }
