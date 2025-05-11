@@ -16,8 +16,7 @@ import com.example.lol_stop.R
 @Composable
 fun HomeHeader() {
     Row(
-        modifier = Modifier
-            .fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -25,8 +24,7 @@ fun HomeHeader() {
             painter = painterResource(id = R.drawable.app_logo),
             contentDescription = "Lol stop logo",
             contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .width(40.dp)
+            modifier = Modifier.width(40.dp)
         )
     }
 }

@@ -99,9 +99,7 @@ fun HomeUi(
         Column(modifier = Modifier.padding(24.dp)) {
             SliderSet(
                 value = vm.minimumSpeed.intValue,
-                onValueChanged = {
-                    vm.onMinSpeedChange(it.toInt())
-                },
+                onValueChanged = { vm.onMinSpeedChange(it.toInt()) },
                 hint = "Minimum speed",
                 unit = "Km/h",
                 range = 20f..60f,
