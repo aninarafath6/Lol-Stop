@@ -17,6 +17,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
+import androidx.core.view.WindowCompat
 import com.example.lol_stop.R
 import com.example.lol_stop.home.views.HomeHeader
 import com.example.lol_stop.home.views.SliderSet
@@ -31,6 +32,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         requestLocationPermission()
         vm.init(this)
+        val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
+        windowInsetsController.isAppearanceLightStatusBars = true
         setContent {
             Lol_stopTheme {
                 Scaffold(
