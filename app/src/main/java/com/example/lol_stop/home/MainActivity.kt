@@ -10,24 +10,24 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.view.WindowCompat
 import com.example.lol_stop.R
+import com.example.lol_stop.home.views.ChooseAudioButton
+import com.example.lol_stop.home.views.CurrentSpeed
 import com.example.lol_stop.home.views.HomeHeader
+import com.example.lol_stop.home.views.SliderSet
 import com.example.lol_stop.ui.theme.Background
 import com.example.lol_stop.ui.theme.Lol_stopTheme
-import com.example.lol_stop.ui.theme.TextColor
-import com.example.lol_stop.ui.theme.gilroyBold
 
 class MainActivity : ComponentActivity() {
     private val vm: ViewModel by viewModels()
@@ -46,18 +46,7 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize()
                         .background(Background)
                 ) { innerPadding ->
-                    Box {
-                        Image(
-                            painter = painterResource(id = R.drawable.home_bg),
-                            contentDescription = "",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .fillMaxHeight(.6f)
-                                .fillMaxWidth()
-                        )
-                        HomeUi(vm, modifier = Modifier.padding(innerPadding))
-                    }
-
+                    HomeUi(vm, modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -65,8 +54,7 @@ class MainActivity : ComponentActivity() {
 
     private fun requestLocationPermission() {
         if (ActivityCompat.checkSelfPermission(
-                this,
-                Manifest.permission.ACCESS_FINE_LOCATION
+                this, Manifest.permission.ACCESS_FINE_LOCATION
             ) != PackageManager.PERMISSION_GRANTED
         ) {
             ActivityCompat.requestPermissions(
@@ -74,7 +62,6 @@ class MainActivity : ComponentActivity() {
             )
         }
     }
-
 
     override fun onDestroy() {
         super.onDestroy()
@@ -87,36 +74,50 @@ class MainActivity : ComponentActivity() {
 fun HomeUi(
     vm: ViewModel, modifier: Modifier = Modifier
 ) {
-    Box(modifier = modifier) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(.6f)
-                .padding(16.dp)
-        ) {
-            HomeHeader()
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    "31",
-                    style = TextStyle(
-                        fontSize = 82.sp,
-                        fontFamily = gilroyBold,
-                        color = TextColor
-                    )
-                )
-                Text(
-                    "km/h",
-                    style = TextStyle(
-                        fontSize = 32.sp,
-                        fontFamily = gilroyBold,
-                        color = TextColor
-                    )
-                )
+    Column {
+        Box(modifier = Modifier.weight(1f)) {
+            Image(
+                painter = painterResource(id = R.drawable.home_bg),
+                contentDescription = "",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(modifier = modifier) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(
+                            horizontal = 12.dp,
+                            vertical = 12.dp,
+                        ),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    HomeHeader()
+                    CurrentSpeed(modifier = Modifier.weight(1f), vm)
+                    ChooseAudioButton(modifier)
+                }
             }
+        }
+        Column(modifier = Modifier.padding(24.dp)) {
+            SliderSet(
+                value = vm.minimumSpeed.intValue,
+                onValueChanged = {
+                    vm.onMinSpeedChange(it.toInt())
+                },
+                hint = "Minimum speed",
+                unit = "Km/h",
+                range = 20f..60f,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            SliderSet(
+                value = vm.brakeThresholdMps.intValue,
+                onValueChanged = {
+                    vm.onBrakeThresholdChange(it.toInt())
+                },
+                hint = "Deceleration rate",
+                unit = "m/s²",
+                range = 6f..20f,
+            )
         }
     }
 }

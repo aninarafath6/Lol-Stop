@@ -1,6 +1,5 @@
 package com.example.lol_stop.home.views
 
-import android.util.Range
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,9 +15,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.lol_stop.ui.theme.InactiveSlider
 import com.example.lol_stop.ui.theme.Slider
 import com.example.lol_stop.ui.theme.SliderThumb
-import com.example.lol_stop.ui.theme.TitleTextColor
+import com.example.lol_stop.ui.theme.TextColor
 import com.example.lol_stop.ui.theme.gilroyBold
 
 @Composable
@@ -29,33 +29,25 @@ fun SliderSet(
     unit: String,
     hint: String,
 ) {
-    Column {
-        Text(
-            hint,
-            modifier = Modifier.alpha(.8f),
-            style = TextStyle(
-                color = TitleTextColor,
-                fontFamily = gilroyBold,
-                fontSize = 18.sp
-            )
-        )
+    Column(
+        modifier = Modifier.fillMaxWidth()
+    ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Slider(
-                modifier = Modifier.weight(1f),
-                value = value.toFloat(),
-                onValueChange = {
-                    onValueChanged(it)
-                },
-                valueRange = range,
-                steps = 5,
-                colors = SliderDefaults.colors(
-                    thumbColor = SliderThumb,
-                    activeTrackColor = Slider
-                ),
+            Text(
+                hint,
+                modifier = Modifier
+                    .padding(bottom = 8.dp)
+                    .weight(1f)
+                    .alpha(0.85f),
+                style = TextStyle(
+                    color = TextColor,
+                    fontFamily = gilroyBold,
+                    fontSize = 18.sp
+                )
             )
             Text(
                 "$value $unit",
@@ -63,11 +55,24 @@ fun SliderSet(
                     .padding(start = 4.dp)
                     .alpha(0.5f),
                 style = TextStyle(
-                    color = TitleTextColor,
+                    color = TextColor,
                     fontFamily = gilroyBold,
                     fontSize = 16.sp
                 )
             )
         }
+
+        Slider(
+            value = value.toFloat(),
+            onValueChange = { onValueChanged(it) },
+            valueRange = range,
+            steps = 5,
+            colors = SliderDefaults.colors(
+                thumbColor = SliderThumb,
+                activeTrackColor = Slider,
+                inactiveTrackColor = InactiveSlider,
+            )
+        )
+
     }
 }
