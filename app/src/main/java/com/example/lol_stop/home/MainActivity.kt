@@ -11,18 +11,23 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.view.WindowCompat
 import com.example.lol_stop.R
 import com.example.lol_stop.home.views.HomeHeader
-import com.example.lol_stop.home.views.SliderSet
 import com.example.lol_stop.ui.theme.Background
 import com.example.lol_stop.ui.theme.Lol_stopTheme
+import com.example.lol_stop.ui.theme.TextColor
+import com.example.lol_stop.ui.theme.gilroyBold
 
 class MainActivity : ComponentActivity() {
     private val vm: ViewModel by viewModels()
@@ -46,12 +51,11 @@ class MainActivity : ComponentActivity() {
                             painter = painterResource(id = R.drawable.home_bg),
                             contentDescription = "",
                             contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier
+                                .fillMaxHeight(.6f)
+                                .fillMaxWidth()
                         )
-                        HomeUi(
-                            vm,
-                            modifier = Modifier.padding(innerPadding)
-                        )
+                        HomeUi(vm, modifier = Modifier.padding(innerPadding))
                     }
 
                 }
@@ -60,8 +64,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestLocationPermission() {
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-            != PackageManager.PERMISSION_GRANTED
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
         ) {
             ActivityCompat.requestPermissions(
                 this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), 1001
@@ -79,39 +85,38 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun HomeUi(
-    vm: ViewModel,
-    modifier: Modifier = Modifier
+    vm: ViewModel, modifier: Modifier = Modifier
 ) {
-    Box {
-
+    Box(modifier = modifier) {
         Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(horizontal = 24.dp, vertical = 24.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(.6f)
+                .padding(16.dp)
         ) {
-            HomeHeader(vm)
-            Spacer(modifier = Modifier.height(62.dp))
-            SliderSet(
-                value = vm.minimumSpeed.intValue,
-                onValueChanged = {
-                    vm.onMinSpeedChange(it.toInt())
-                },
-                range = 0f..30f,
-                hint = "Minimum Speed",
-                unit = "km/h",
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            SliderSet(
-                value = vm.brakeThresholdMps.intValue,
-                onValueChanged = {
-                    vm.onBrakeThresholdChange(it.toInt())
-                },
-                hint = "Deceleration Rate",
-                unit = "m/s²",
-                range = 0f..10f,
-            )
+            HomeHeader()
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    "31",
+                    style = TextStyle(
+                        fontSize = 82.sp,
+                        fontFamily = gilroyBold,
+                        color = TextColor
+                    )
+                )
+                Text(
+                    "km/h",
+                    style = TextStyle(
+                        fontSize = 32.sp,
+                        fontFamily = gilroyBold,
+                        color = TextColor
+                    )
+                )
+            }
         }
     }
 }
